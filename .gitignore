@@ -1,0 +1,17 @@
+# ENV
+.env
+.env.*
+
+# Folder sensitif
+/config/
+/assets/
+/crud/
+/vendor/
+
+# Database dump
+/code.sql
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
