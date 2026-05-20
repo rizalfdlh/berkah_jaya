@@ -4,7 +4,7 @@
 
 # Folder sensitif
 /config/
-/assets/
+# /assets/
 # /crud/
 /vendor/
 
