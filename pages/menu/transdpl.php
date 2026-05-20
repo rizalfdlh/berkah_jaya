@@ -23,9 +23,15 @@ if (empty($idnotajl)) {
 
 $stmtHeader = $pdo->prepare("
     SELECT 
-        *
-    FROM tbtrxjual
-    WHERE idnotajl = ?
+        t.*,
+        p.namapelanggan
+
+    FROM tbtrxjual t
+
+    LEFT JOIN tbpelanggan p
+        ON t.kdpelanggan = p.kdpelanggan
+
+    WHERE t.idnotajl = ?
 ");
 
 $stmtHeader->execute([$idnotajl]);
@@ -216,11 +222,17 @@ $notajl = 'JL' . date('Ymd') . str_pad($urutan, 3, '0', STR_PAD_LEFT);
                             </label>
 
                             <input
-                                type="text"
+                                type="hidden"
                                 name="kdpelanggan"
+                                id="kdpelanggan"
+                                value="<?= htmlspecialchars($trxHeader['kdpelanggan']) ?>">
+
+                            <input
+                                type="text"
+                                id="namapelanggan"
                                 class="form-control"
                                 list="listPelanggan"
-                                value="<?= $trxHeader['kdpelanggan'] ?>"
+                                value="<?= htmlspecialchars($trxHeader['namapelanggan']) ?>"
                                 placeholder="Pilih / ketik pelanggan"
                                 required>
 
@@ -229,11 +241,11 @@ $notajl = 'JL' . date('Ymd') . str_pad($urutan, 3, '0', STR_PAD_LEFT);
                                 <?php foreach ($pelangganList as $pelanggan): ?>
 
                                     <option
-                                        value="<?= htmlspecialchars($pelanggan['kdpelanggan']) ?>">
+                                        value="<?= htmlspecialchars($pelanggan['namapelanggan']) ?>"
+                                        data-kdpelanggan="<?= htmlspecialchars($pelanggan['kdpelanggan']) ?>">
 
                                         <?= htmlspecialchars($pelanggan['kdpelanggan']) ?> -
                                         <?= htmlspecialchars($pelanggan['namapelanggan']) ?>
-
                                     </option>
 
                                 <?php endforeach; ?>
@@ -576,6 +588,29 @@ $notajl = 'JL' . date('Ymd') . str_pad($urutan, 3, '0', STR_PAD_LEFT);
             });
 
         });
+
+    });
+</script>
+
+<script>
+    /*
+    |--------------------------------------------------------------------------
+    | NAMA PELANGGAN
+    |--------------------------------------------------------------------------
+    */
+    $(document).on('change', '#namapelanggan', function() {
+
+        let value = $(this).val();
+
+        let option = $('#listPelanggan option').filter(function() {
+
+            return $(this).val() === value;
+
+        });
+
+        let kdpelanggan = option.data('kdpelanggan') || '';
+
+        $('#kdpelanggan').val(kdpelanggan);
 
     });
 </script>

@@ -278,16 +278,18 @@ $kategoriList = $stmtKategori->fetchAll(PDO::FETCH_ASSOC);
                 {
                     data: 'hargabeli',
                     render: function(data) {
-                        return 'Rp ' + parseFloat(data).toLocaleString('id-ID', {
-                            minimumFractionDigits: 2
+                        return 'Rp ' + Number(data).toLocaleString('id-ID', {
+                            minimumFractionDigits: 0,
+                            maximumFractionDigits: 0
                         });
                     }
                 },
                 {
                     data: 'hargajual',
                     render: function(data) {
-                        return 'Rp ' + parseFloat(data).toLocaleString('id-ID', {
-                            minimumFractionDigits: 2
+                        return 'Rp ' + Number(data).toLocaleString('id-ID', {
+                            minimumFractionDigits: 0,
+                            maximumFractionDigits: 0
                         });
                     }
                 },
@@ -295,8 +297,9 @@ $kategoriList = $stmtKategori->fetchAll(PDO::FETCH_ASSOC);
                 {
                     data: 'margin',
                     render: function(data) {
-                        return 'Rp ' + parseFloat(data).toLocaleString('id-ID', {
-                            minimumFractionDigits: 2
+                        return 'Rp ' + Number(data).toLocaleString('id-ID', {
+                            minimumFractionDigits: 0,
+                            maximumFractionDigits: 0
                         });
                     }
                 },

@@ -67,8 +67,9 @@ require_once __DIR__ . '/../../config/connection.php';
                                 <th>Tanggal Jual</th>
                                 <th>Tanggal Tempo</th>
                                 <th>Total Bayar</th>
-                                <th>Kode Pelanggan</th>
-                                <th>Kode User</th>
+                                <!-- <th>Kode Pelanggan</th> -->
+                                <th>Nama Pelanggan</th>
+                                <th>User</th>
                                 <th>Aksi</th>
 
                             </tr>

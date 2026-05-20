@@ -5,7 +5,7 @@
 # Folder sensitif
 /config/
 /assets/
-/crud/
+# /crud/
 /vendor/
 
 # Database dump
