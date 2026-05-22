@@ -14,6 +14,27 @@ $routes = require __DIR__ . '/config/pages.php';
 $route = $_GET['route'] ?? 'dashboard';
 $currentRoute = $_GET['route'] ?? 'dashboard';
 
+/*
+|--------------------------------------------------------------------------
+| HAK AKSES USER
+|--------------------------------------------------------------------------
+*/
+
+if ($_SESSION['levels'] == 'user') {
+
+    $allowedRoutes = [
+        'transaksi'
+    ];
+
+    if (!in_array($currentRoute, $allowedRoutes)) {
+
+        header('Location: ' . $_ENV['APP_URL'] . '/transaksi');
+
+        exit;
+    }
+}
+$currentRoute = $_GET['route'] ?? 'dashboard';
+
 $content = $routes[$route] ?? 'pages/404.php';
 ?>
 <!DOCTYPE html>
@@ -104,44 +125,40 @@ $content = $routes[$route] ?? 'pages/404.php';
 
                         </li>
 
-                        <li class="sidebar-item has-sub <?= in_array($currentRoute, ['pengguna', 'pelanggan', 'kategori', 'barang']) ? 'active open' : '' ?>">
-                            <a href="#" class='sidebar-link'>
-                                <i class="bi bi-gear-fill"></i>
-                                <span>Pengaturan Admin</span>
-                            </a>
-
-                            <ul class="submenu">
-
-                                <li class="submenu-item <?= $currentRoute == 'pengguna' ? 'active' : '' ?>">
-                                    <a href="<?= $_ENV['APP_URL'] ?>/pengguna" class="submenu-link">
-                                        <i class="bi bi-people-fill"></i>
-                                        <span>Pengguna</span>
-                                    </a>
-                                </li>
-
-                                <li class="submenu-item <?= $currentRoute == 'pelanggan' ? 'active' : '' ?>">
-                                    <a href="<?= $_ENV['APP_URL'] ?>/pelanggan" class="submenu-link">
-                                        <i class="bi bi-person-badge-fill"></i>
-                                        <span>Pelanggan</span>
-                                    </a>
-                                </li>
-
-                                <li class="submenu-item <?= $currentRoute == 'kategori' ? 'active' : '' ?>">
-                                    <a href="<?= $_ENV['APP_URL'] ?>/kategori" class="submenu-link">
-                                        <i class="bi bi-tags-fill"></i>
-                                        <span>Kategori</span>
-                                    </a>
-                                </li>
-
-                                <li class="submenu-item <?= $currentRoute == 'barang' ? 'active' : '' ?>">
-                                    <a href="<?= $_ENV['APP_URL'] ?>/barang" class="submenu-link">
-                                        <i class="bi bi-box-seam-fill"></i>
-                                        <span>Barang</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
-
+                        <?php if ($_SESSION['levels'] === 'user'): ?>
+                            <li class="sidebar-item has-sub <?= in_array($currentRoute, ['pengguna', 'pelanggan', 'kategori', 'barang']) ? 'active open' : '' ?>">
+                                <a href="#" class='sidebar-link'>
+                                    <i class="bi bi-gear-fill"></i>
+                                    <span>Pengaturan Admin</span>
+                                </a>
+                                <ul class="submenu">
+                                    <li class="submenu-item <?= $currentRoute == 'pengguna' ? 'active' : '' ?>">
+                                        <a href="<?= $_ENV['APP_URL'] ?>/pengguna" class="submenu-link">
+                                            <i class="bi bi-people-fill"></i>
+                                            <span>Pengguna</span>
+                                        </a>
+                                    </li>
+                                    <li class="submenu-item <?= $currentRoute == 'pelanggan' ? 'active' : '' ?>">
+                                        <a href="<?= $_ENV['APP_URL'] ?>/pelanggan" class="submenu-link">
+                                            <i class="bi bi-person-badge-fill"></i>
+                                            <span>Pelanggan</span>
+                                        </a>
+                                    </li>
+                                    <li class="submenu-item <?= $currentRoute == 'kategori' ? 'active' : '' ?>">
+                                        <a href="<?= $_ENV['APP_URL'] ?>/kategori" class="submenu-link">
+                                            <i class="bi bi-tags-fill"></i>
+                                            <span>Kategori</span>
+                                        </a>
+                                    </li>
+                                    <li class="submenu-item <?= $currentRoute == 'barang' ? 'active' : '' ?>">
+                                        <a href="<?= $_ENV['APP_URL'] ?>/barang" class="submenu-link">
+                                            <i class="bi bi-box-seam-fill"></i>
+                                            <span>Barang</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        <?php endif; ?>
                     </ul>
                 </div>
             </div>
@@ -161,54 +178,6 @@ $content = $routes[$route] ?? 'pages/404.php';
                         </button>
                         <div class="collapse navbar-collapse" id="navbarSupportedContent">
                             <ul class="navbar-nav ms-auto mb-lg-0">
-                                <li class="nav-item dropdown me-1">
-                                    <a class="nav-link active dropdown-toggle text-gray-600" href="#" data-bs-toggle="dropdown"
-                                        aria-expanded="false">
-                                        <i class='bi bi-envelope bi-sub fs-4'></i>
-                                    </a>
-                                    <ul class="dropdown-menu  dropdown-menu-lg-end" aria-labelledby="dropdownMenuButton">
-                                        <li>
-                                            <h6 class="dropdown-header">Mail</h6>
-                                        </li>
-                                        <li><a class="dropdown-item" href="#">No new mail</a></li>
-                                    </ul>
-                                </li>
-                                <li class="nav-item dropdown me-3">
-                                    <a class="nav-link active dropdown-toggle text-gray-600" href="#" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
-                                        <i class='bi bi-bell bi-sub fs-4'></i>
-                                        <span class="badge badge-notification bg-danger">7</span>
-                                    </a>
-                                    <ul class="dropdown-menu dropdown-center  dropdown-menu-sm-end notification-dropdown" aria-labelledby="dropdownMenuButton">
-                                        <li class="dropdown-header">
-                                            <h6>Notifications</h6>
-                                        </li>
-                                        <li class="dropdown-item notification-item">
-                                            <a class="d-flex align-items-center" href="#">
-                                                <div class="notification-icon bg-primary">
-                                                    <i class="bi bi-cart-check"></i>
-                                                </div>
-                                                <div class="notification-text ms-4">
-                                                    <p class="notification-title font-bold">Successfully check out</p>
-                                                    <p class="notification-subtitle font-thin text-sm">Order ID #256</p>
-                                                </div>
-                                            </a>
-                                        </li>
-                                        <li class="dropdown-item notification-item">
-                                            <a class="d-flex align-items-center" href="#">
-                                                <div class="notification-icon bg-success">
-                                                    <i class="bi bi-file-earmark-check"></i>
-                                                </div>
-                                                <div class="notification-text ms-4">
-                                                    <p class="notification-title font-bold">Homework submitted</p>
-                                                    <p class="notification-subtitle font-thin text-sm">Algebra math homework</p>
-                                                </div>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <p class="text-center py-2 mb-0"><a href="#">See all notification</a></p>
-                                        </li>
-                                    </ul>
-                                </li>
                             </ul>
                             <div class="dropdown">
                                 <a href="#" data-bs-toggle="dropdown" aria-expanded="false">

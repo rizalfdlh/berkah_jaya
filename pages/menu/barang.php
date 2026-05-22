@@ -317,94 +317,144 @@ $kategoriList = $stmtKategori->fetchAll(PDO::FETCH_ASSOC);
 <!-- HITUNG MARGIN -->
 <script>
     function ambilAngka(value) {
+
         if (!value) {
             return 0;
         }
-        return parseInt(value.toString().replace(/[^0-9]/g, '')) || 0;
+
+        return parseInt(
+            value.toString().replace(/[^0-9]/g, '')
+        ) || 0;
     }
 
     function formatRupiah(angka) {
+
         angka = angka ? angka.toString() : '0';
+
         let numberString = angka.replace(/[^,\d]/g, '');
+
         let split = numberString.split(',');
+
         let sisa = split[0].length % 3;
+
         let rupiah = split[0].substr(0, sisa);
-        let ribuan = split[0].substr(sisa).match(/\d{3}/gi);
+
+        let ribuan = split[0]
+            .substr(sisa)
+            .match(/\d{3}/gi);
+
         if (ribuan) {
+
             let separator = sisa ? '.' : '';
+
             rupiah += separator + ribuan.join('.');
         }
+
         return 'Rp ' + rupiah;
     }
 
     function hitungMargin() {
+
         let beli = ambilAngka($('#hargabeli').val());
+
         let jual = ambilAngka($('#tambah_hargajual').val());
+
         let hasil = jual - beli;
+
         $('#margin').val(formatRupiah(hasil.toString()));
     }
 
     function hitungMarginEdit() {
+
         let beli = ambilAngka($('#edit_hargabeli').val());
+
         let jual = ambilAngka($('#edit_hargajual').val());
+
         let hasil = jual - beli;
+
         $('#edit_margin').val(formatRupiah(hasil.toString()));
     }
 
     $(document).on('keyup', '.rupiah', function() {
-        $(this).val(formatRupiah($(this).val()));
-    });
 
-    $('#hargabeli, #tambah_hargajual').on('keyup', function() {
-        hitungMargin();
-    });
+        let angka = ambilAngka($(this).val());
 
-    $('#edit_hargabeli, #edit_hargajual').on('keyup', function() {
-        hitungMarginEdit();
-    });
-</script>
+        $(this).val(formatRupiah(angka.toString()));
 
-<!-- FORMAT RUPIAH -->
-<script>
-    function formatRupiah(angka) {
-        let numberString = angka.replace(/[^,\d]/g, '').toString();
-        let split = numberString.split(',');
-        let sisa = split[0].length % 3;
-        let rupiah = split[0].substr(0, sisa);
-        let ribuan = split[0].substr(sisa).match(/\d{3}/gi);
+        /*
+        |--------------------------------------------------------------------------
+        | AUTO HITUNG MARGIN
+        |--------------------------------------------------------------------------
+        */
 
-        if (ribuan) {
-            let separator = sisa ? '.' : '';
-            rupiah += separator + ribuan.join('.');
+        if ($(this).attr('id') === 'hargabeli' ||
+            $(this).attr('id') === 'tambah_hargajual') {
+
+            hitungMargin();
         }
-        return 'Rp ' + rupiah;
-    }
 
-    $('.rupiah').on('keyup', function() {
-        $(this).val(formatRupiah($(this).val()));
+        if ($(this).attr('id') === 'edit_hargabeli' ||
+            $(this).attr('id') === 'edit_hargajual') {
+
+            hitungMarginEdit();
+        }
     });
 </script>
 
 <!-- EDIT -->
 <script>
     $(document).on('click', '.btnEdit', function() {
+
         $('#edit_idbarang').val($(this).data('id'));
+
         $('#edit_kdbarang').val($(this).data('kdbarang'));
+
         $('#edit_kdkategori').val($(this).data('kdkategori'));
+
         $('#edit_namabarang').val($(this).data('namabarang'));
+
         $('#edit_satuan').val($(this).data('satuan'));
+
+        /*
+        |--------------------------------------------------------------------------
+        | FORMAT ANGKA EDIT
+        |--------------------------------------------------------------------------
+        */
+
+        let hargabeli = parseInt($(this).data('hargabeli')) || 0;
+
+        let hargajual = parseInt($(this).data('hargajual')) || 0;
+
+        let margin = parseInt($(this).data('margin')) || 0;
+
         $('#edit_hargabeli').val(
-            formatRupiah($(this).data('hargabeli').toString())
+            formatRupiah(hargabeli.toString())
         );
+
         $('#edit_hargajual').val(
-            formatRupiah($(this).data('hargajual').toString())
+            formatRupiah(hargajual.toString())
         );
+
         $('#edit_margin').val(
-            formatRupiah($(this).data('margin').toString())
+            formatRupiah(margin.toString())
         );
+
         $('#edit_status').val($(this).data('status'));
-        hitungMarginEdit();
+
         $('#modalEditBarang').modal('show');
+
+        hitungMarginEdit();
+    });
+</script>
+
+<script>
+    $('#edit_hargabeli, #edit_hargajual').on('input', function() {
+
+        let angka = ambilAngka($(this).val());
+
+        $(this).val(formatRupiah(angka.toString()));
+
+        hitungMarginEdit();
     });
 </script>
 
